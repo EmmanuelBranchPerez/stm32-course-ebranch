@@ -18,15 +18,48 @@
 
 #include <stdint.h>
 
-#if !defined(__SOFT_FP__) && defined(__ARM_FP)
-  #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-#endif
+uint8_t variable1 = 0;
+uint16_t variable2 = 0;
+uint32_t variable3 = 0;
+uint8_t overflow = 0;
+
+
+uint16_t variable1_dec = 0;
+uint16_t variable2_hex = 0;
+uint16_t variable3_bin = 0;
+
+
 
 int main(void)
 {
-    while(1){
+	variable1 = 123;
+	variable2 = 4986;
+	variable3 = 12345678;
 
-    }
+	variable1_dec = 32;
+	variable2_hex = 0x20;
+	variable3_bin = 0b100000;
 
-    return 0;
+	variable3_bin = variable3_bin << 3;
+	variable3_bin = variable3_bin >> 3;
+
+	variable1 = 255;
+	variable2 = 255;
+	variable3 = 255;
+	overflow = variable1 + 1;
+	overflow = overflow + 1;
+
+	overflow = 735;
+	overflow = 0;
+
+	for (uint16_t counter = 0; counter < 735; counter++){
+		overflow++;
+
+	}
+
+	while(1){
+
+	}
+
+	return 0;
 }
