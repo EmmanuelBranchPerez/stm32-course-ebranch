@@ -17,49 +17,34 @@
  */
 
 #include <stdint.h>
-
-uint8_t variable1 = 0;
-uint16_t variable2 = 0;
-uint32_t variable3 = 0;
-uint8_t overflow = 0;
-
-
-uint16_t variable1_dec = 0;
-uint16_t variable2_hex = 0;
-uint16_t variable3_bin = 0;
-
+#include <stm32f4xx.h>
 
 
 int main(void)
 {
-	variable1 = 123;
-	variable2 = 4986;
-	variable3 = 12345678;
+	//Activar señal de reloj para el LD3
 
-	variable1_dec = 32;
-	variable2_hex = 0x20;
-	variable3_bin = 0b100000;
+	//Activamos señal de reloj de A
+	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
 
-	variable3_bin = variable3_bin << 3;
-	variable3_bin = variable3_bin >> 3;
+	//Activamos Puerto 5 de A (PA5)
+	GPIOA->MODER |= (0b01 << GPIO_MODER_MODER5_Pos);
 
-	variable1 = 255;
-	variable2 = 255;
-	variable3 = 255;
-	overflow = variable1 + 1;
-	overflow = overflow + 1;
+	//Activamos el OTYPER5 en 0
+	GPIOA->OTYPER &= ~(GPIO_OTYPER_OT5);
 
-	overflow = 735;
-	overflow = 0;
+	GPIOA->OSPEEDR &= ~(0b11 << GPIO_OSPEEDR_OSPEED5_Pos);
+	//Activamos el OSPEEDR en 01 Velocidad media
+	GPIOA->OSPEEDR |= GPIO_OSPEEDR_OSPEED5_0;
 
-	for (uint16_t counter = 0; counter < 735; counter++){
-		overflow++;
+	//Activamos PUPDR por buenas prácticas
+	GPIOA->PUPDR &= ~(0b01 << GPIO_PUPDR_PUPD5_Pos);
 
-	}
+	//Activamos PA5 para encender LD3
+	GPIOA->ODR |= GPIO_ODR_OD5;
 
+    /* Loop forever */
 	while(1){
 
 	}
-
-	return 0;
 }
