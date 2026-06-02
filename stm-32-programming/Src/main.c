@@ -22,26 +22,32 @@
 
 int main(void)
 {
-	//Activar señal de reloj para el LD3
+//Timer Implementation
+	//CCR
+	RCC->APB1ENR &= ~(RCC_APB1ENR_TIM3EN); //Cleaning RCC Register
+	RCC->APB1ENR |= (0b1 << RCC_APB1ENR_TIM3EN_Pos);//Activate RCC APB1
 
-	//Activamos señal de reloj de A
-	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
+	//CR1
+	TIM3->CR1 &= ~(0b1 << TIM_CR1_DIR_Pos);//Counting upwards
+	TIM3->CR1 &= ~(0b1 << TIM_CR1_ARPE_Pos);//Autoreaload not buffered
 
-	//Activamos Puerto 5 de A (PA5)
-	GPIOA->MODER |= (0b01 << GPIO_MODER_MODER5_Pos);
+	//DIER
+	TIM3->DIER |= (0b1 << TIM_DIER_UIE_Pos);//Enable Update Interrupt
 
-	//Activamos el OTYPER5 en 0
-	GPIOA->OTYPER &= ~(GPIO_OTYPER_OT5);
+	//SR
+	TIM3->SR |= (0b1 << TIM_SR_UIF_Pos);
 
-	GPIOA->OSPEEDR &= ~(0b11 << GPIO_OSPEEDR_OSPEED5_Pos);
-	//Activamos el OSPEEDR en 01 Velocidad media
-	GPIOA->OSPEEDR |= GPIO_OSPEEDR_OSPEED5_0;
+	//CNT
+	TIM3->CNT = 0;
 
-	//Activamos PUPDR por buenas prácticas
-	GPIOA->PUPDR &= ~(0b01 << GPIO_PUPDR_PUPD5_Pos);
+	//PSC
+	TIM3->PSC = 1;
 
-	//Activamos PA5 para encender LD3
-	GPIOA->ODR |= GPIO_ODR_OD5;
+	//ARR
+	TIM3->ARR = 3999999;
+
+	//CEN
+	TIM3->CR1 |= (0b1 << TIM_CR1_CEN_Pos);//Counter Enable Activate
 
     /* Loop forever */
 	while(1){
